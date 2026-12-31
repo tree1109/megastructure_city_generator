@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dt5w0xy43r2io"
+path="res://.godot/imported/cloud_blend.glsl-e1d95d6956c25ea540d6506288b95afe.res"
+
+[deps]
+
+source_file="res://shaders/world/clouds/cloud_blend.glsl"
+dest_files=["res://.godot/imported/cloud_blend.glsl-e1d95d6956c25ea540d6506288b95afe.res"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b73mpwthqbd7o"
+path="res://.godot/imported/cloud_column.glsl-7e0067c9f337430f7e07ac31af12948c.res"
+
+[deps]
+
+source_file="res://shaders/world/clouds/cloud_column.glsl"
+dest_files=["res://.godot/imported/cloud_column.glsl-7e0067c9f337430f7e07ac31af12948c.res"]
+
+[params]
+

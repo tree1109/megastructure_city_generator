@@ -1,0 +1,36 @@
+// Per-frame values of the cloud passes. Match CloudPass._block().
+layout(set=0,binding=0,std140) uniform Block {
+	mat4 to_world; // View to stage metres.
+	mat4 before; // Stage metres of this frame to the previous view.
+	vec4 lens; // Tangents of the half angles, near and far plane.
+	vec4 eye; // Position, frame number.
+	vec4 size; // Half resolution, full resolution.
+	vec4 light; // Daylight, haze, range in metres, history share.
+	vec4 edge; // Side walls, lowest base, highest low top.
+	vec4 map; // Local origin of the map, 1/span, cover offset.
+	vec4 column; // Local origin of the column map, texel, texture size.
+	vec4 state; // Period fade, storms, middle base, middle depth.
+	vec4 drift; // Billow offset now xz and of the next period, wrapped to 3 tiles.
+	vec4 high; // High wind direction, lattice offset of the lens clouds.
+	vec4 flash; // Position, energy.
+	vec4 horizon; // Colour, share of haze left in the line of sight.
+	vec4 mist; // Open sky at the observer, morning, lowest and highest reach.
+	vec4 haze; // Extinction at amount 1, its cap, largest amount, overall strength.
+	vec4 phase[8]; // Lattice offsets now xy, of the next period zw.
+	vec4 storm[48]; // x, z, radius, strength. base, top, texture phase, age.
+	vec4 roof; // First page of the roof map, half height of the room, map in use.
+	vec4 room; // Centre of the storeys around the camera, share kept clear.
+	vec4 walls; // Direction of its X side, half width and half depth.
+} b;
+
+// Every frame marches one pixel of each two by two block.
+ivec2 turn_now() {
+	int k = int(b.eye.w)&3;
+	return ivec2(k==1||k==2 ? 1 : 0,k==1||k==3 ? 1 : 0);
+}
+
+// Direction in the stage for a screen position, y down.
+vec3 ray_at(vec2 uv) {
+	vec2 p = (uv*2.-1.)*b.lens.xy;
+	return normalize(mat3(b.to_world)*vec3(p.x,-p.y,-1.));
+}
