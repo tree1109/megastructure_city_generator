@@ -3,7 +3,7 @@
 [English](README.en.md) · [授權](#授權) · [操作](#操作) · [程式怎麼看](#程式怎麼看) · [測試](#測試)
 
 > **這是一個 fun project，基本上完全是 vibe coding 的產物。**
-> 使用的模型：GPT 6.3 Astra 和 Claude Opus 5.6。
+> 使用的模型：GPT 6.3 Astra 和 Claude Opus 5.6。這份說明也是 AI 寫的。
 
 用一個種子生成整座環世界，和世界上一座座高達數公里、多層樓板疊起來的巨構都市。附一個可以從整個環一路放大到街道上的世界檢視器。用 Godot 4.8 和 GDScript 寫成，不需要外掛。
 

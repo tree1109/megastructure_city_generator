@@ -3,7 +3,7 @@
 [繁體中文](README.md) · [License](#license)
 
 > **This is a fun project, and essentially all of it was vibe coded.**
-> Models used: GPT 6.3 Astra and Claude Opus 5.6.
+> Models used: GPT 6.3 Astra and Claude Opus 5.6. This README was written by AI too.
 
 One seed grows a whole ringworld, and on it megastructure cities: kilometres of stacked decks held up by giant cores, with streets, buildings and railways on every storey. The included viewer zooms from the entire ring down to the pavement. Written in GDScript for Godot 4.8, no add-ons. The interface is in Traditional Chinese for now.
 
