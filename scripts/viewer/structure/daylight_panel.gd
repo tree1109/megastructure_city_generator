@@ -86,7 +86,7 @@ func setup(row: HBoxContainer, source: Clock) -> void:
 	box.add_child(speed)
 	if timeline: timeline.speed.slider.share(speed.slider)
 	var actions := _row(box)
-	run_clock = _button(actions,"RunClock","播放日照",_rate)
+	run_clock = _button(actions,"RunClock","播放日照   P",_rate)
 	run_clock.toggle_mode = true
 	if timeline:
 		run_clock.button_pressed = timeline.playing
@@ -153,7 +153,7 @@ func _inspect() -> void:
 
 func _rate() -> void:
 	if timeline and timeline.playing!=run_clock.button_pressed: timeline._pause()
-	run_clock.text = "暫停日照" if run_clock.button_pressed else "播放日照"
+	run_clock.text = "暫停日照   P" if run_clock.button_pressed else "播放日照   P"
 
 
 func _lighting_day() -> int:

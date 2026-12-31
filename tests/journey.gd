@@ -20,12 +20,29 @@ func until(done: Callable, seconds := 240.) -> bool:
 	return true
 
 
+func press(key: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.physical_keycode = key
+	event.pressed = true
+	root.push_input(event)
+
+
+# Space is for jumping alone.
+func check_clock(overview: Control, where: String) -> void:
+	overview.playing = true
+	press(KEY_SPACE)
+	check(overview.playing,"Space leaves the time alone "+where)
+	press(KEY_P)
+	check(not overview.playing,"P stops the time "+where)
+
+
 func run() -> void:
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
 	var overview = main.overview
-	overview.playing = false
+	check_clock(overview,"above the ring")
 	var args := OS.get_cmdline_user_args()
 	var spots: Array = overview.Spots.LIST
 	if not args.is_empty(): spots = [spots[int(args[0])]]
@@ -58,6 +75,7 @@ func run() -> void:
 			Input.action_release("sprint")
 			check(tour.walker.position.distance_to(start)>1.,"Walks %.1f m"%tour.walker.position.distance_to(start))
 			tour._use()
+		check_clock(overview,"in the street")
 		overview.back()
 		await process_frame
 		check(overview.atlas.structure!=null and overview.atlas.structure.walkthrough==null,"Back to the city")
