@@ -23,6 +23,8 @@ Everything follows from the seed and the coordinates alone. Within one version, 
 2. Import `project.godot`. The first start imports the assets.
 3. Press F5.
 
+**Memory use is high: it takes close to 7 GB of system RAM while running.** A machine with 16 GB or more is recommended.
+
 It uses the Forward+ renderer and needs a graphics card with Vulkan, Direct3D 12 or Metal. If it is slow, choose 低 (low) under 畫質 (quality) on the right. For a first look, press one of the places under 直接進入實景 on the right.
 
 Another seed: `godot --path . -- --world-seed=61223`
