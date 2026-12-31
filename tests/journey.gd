@@ -28,13 +28,13 @@ func press(key: Key) -> void:
 	root.push_input(event)
 
 
-# Space is for jumping alone.
+# Only the buttons stop the time, space is for jumping.
 func check_clock(overview: Control, where: String) -> void:
 	overview.playing = true
 	press(KEY_SPACE)
 	check(overview.playing,"Space leaves the time alone "+where)
-	press(KEY_P)
-	check(not overview.playing,"P stops the time "+where)
+	overview.play.pressed.emit()
+	check(not overview.playing,"The button stops the time "+where)
 
 
 func run() -> void:

@@ -126,7 +126,7 @@ func setup(face: Font, seed: int) -> void:
 	bottom.custom_minimum_size.x = 650
 	var row := HBoxContainer.new()
 	bottom.add_child(row)
-	_add(row,play,"暫停   P",_pause)
+	_add(row,play,"暫停",_pause)
 	speed.custom_minimum_size.x = 276
 	row.add_child(speed)
 	row.add_spacer(false)
@@ -137,7 +137,7 @@ func setup(face: Font, seed: int) -> void:
 	ruler.focus_mode = FOCUS_NONE
 	ruler.value_changed.connect(_seek)
 	bottom.add_child(ruler)
-	_label(bottom,"X = 0   00 – 24 時   ·   左拖平移   右拖旋轉   滾輪縮放   P 暫停時間   ·   軌道半徑等比",Color("#adcad7"),14)
+	_label(bottom,"X = 0   00 – 24 時   ·   左拖平移   右拖旋轉   滾輪縮放   ·   軌道半徑等比",Color("#adcad7"),14)
 	clock.seconds = 15.*Clock.DAY+12.*3600.
 	_update()
 
@@ -197,7 +197,7 @@ func _scale() -> void:
 
 func _pause() -> void:
 	playing = not playing
-	play.text = "暫停   P" if playing else "播放   P"
+	play.text = "暫停" if playing else "播放"
 
 
 func _enter_x(value: String) -> void:
@@ -393,9 +393,3 @@ func _pick(at: Vector2) -> void:
 	var p := orbit.rim.to_local(hit)
 	picked = true
 	orbit.selected_x = Clock.Daylight.Ring.along(roundi(atan2(-p.z,p.x)*Clock.Daylight.Ring.LENGTH/TAU))
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.pressed and not event.echo and event.keycode==KEY_P:
-		_pause()
-		get_viewport().set_input_as_handled()

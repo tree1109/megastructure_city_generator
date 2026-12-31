@@ -40,7 +40,6 @@ Scroll in to go one level down: ring, terrain, megastructure, live view. `Esc` g
 | `E` or left click | Use the lift or switch in front of you, on foot |
 | `F` | Fill light, for storeys the sun does not reach |
 | `L`, `R` | Chunk map, back to the start |
-| `P` | Pause or run the time, in every view |
 
 ## Where things are
 
